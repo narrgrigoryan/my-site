@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ավտոպահեստամասեր Սևանում</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a237e;
+    --navy-dark: #0d1550;
+    --navy-mid: #283593;
+    --white: #ffffff;
+    --cream: #f5f5f0;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gray: #6b7280;
+    --light-gray: #f0f0f0;
+    --shadow: 0 4px 24px rgba(26,35,126,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: #1a1a2e;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+  }
+
+  .logo-img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .logo-text span {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .search-bar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 8px 14px;
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.85rem;
+    width: 220px;
+  }
+
+  .search-bar input::placeholder { color: rgba(255,255,255,0.45); }
+
+  .search-bar button {
+    background: var(--gold);
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--navy-dark);
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+  .search-bar button:hover { background: var(--gold-light); }
+
+  .cart-btn {
+    position: relative;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    border-radius: 6px;
+    padding: 8px 18px;
+    color: var(--gold);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .cart-btn:hover { background: var(--gold); color: var(--navy-dark); }
+
+  .cart-count {
+    background: #e53935;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 4px;
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.78);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, #1565c0 100%);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .hero h2 span { color: var(--gold); }
+
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    margin-bottom: 36px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.5); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-item {
+    flex: 1;
+    max-width: 220px;
+    text-align: center;
+    padding: 22px 20px;
+    border-right: 1px solid var(--light-gray);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .stat-item .lbl {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 64px 48px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--navy-dark);
+    margin-bottom: 8px;
+  }
+
+  .section-subtitle {
+    color: var(--gray);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 40px;
+  }
+
+  .gold-line {
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px 0 32px;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--cream); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .cat-card:hover {
+    border-color: var(--navy);
+    box-shadow: 0 6px 24px rgba(26,35,126,0.12);
+    transform: translateY(-3px);
+  }
+
+  .cat-icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+  .cat-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy-dark);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--white); }
+
+  .products-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .prod-card {
+    background: var(--cream);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .prod-card:hover {
+    box-shadow: 0 8px 32px rgba(26,35,126,0.13);
+    transform: translateY(-4px);
+    border-color: #c5cae9;
+  }
+
+  .prod-img-wrap {
+    background: #eef0f8;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .prod-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .prod-card:hover .prod-img-wrap img { transform: scale(1.04); }
+
+  /* Placeholder for empty image slot */
+  .img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #9fa8da;
+    width: 100%;
+    height: 100%;
+  }
+
+  .img-placeholder .upload-icon { font-size: 2.8rem; }
+  .img-placeholder p { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; color: #9fa8da; text-align: center; padding: 0 12px; }
+
+
+  .prod-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #e53935;
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .prod-info { padding: 16px; }
+
+  .prod-category {
+    font-size: 0.7rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .prod-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy-dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .prod-sku {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .prod-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .prod-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .add-to-cart {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+    font-family: 'Raleway', sans-serif;
+  }
+  .add-to-cart:hover { background: var(--gold); color: var(--navy-dark); }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 400px;
+    height: 100vh;
+    background: var(--white);
+    z-index: 2001;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.2);
+    transition: right 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .cart-sidebar.open { right: 0; }
+
+  .cart-head {
+    background: var(--navy-dark);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-head h3 {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+  }
+
+  .close-cart {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+
+  .cart-empty {
+    text-align: center;
+    color: var(--gray);
+    margin-top: 60px;
+  }
+  .cart-empty .big { font-size: 3rem; margin-bottom: 12px; }
+  .cart-empty p { font-size: 0.9rem; }
+
+  .cart-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--light-gray);
+    align-items: flex-start;
+  }
+
+  .ci-img {
+    width: 60px;
+    height: 60px;
+    background: var(--cream);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .ci-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .ci-info { flex: 1; }
+  .ci-name { font-weight: 600; font-size: 0.88rem; color: var(--navy-dark); margin-bottom: 4px; }
+  .ci-price { color: var(--navy); font-weight: 700; font-size: 0.9rem; }
+
+  .ci-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .ci-qty button {
+    width: 24px; height: 24px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ci-qty span { font-size: 0.85rem; font-weight: 600; min-width: 20px; text-align: center; }
+
+  .ci-remove { background: none; border: none; color: #ef5350; cursor: pointer; font-size: 1rem; padding: 2px; }
+
+  .cart-foot {
+    padding: 20px 24px;
+    border-top: 2px solid var(--light-gray);
+    background: var(--cream);
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+    margin-bottom: 16px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .checkout-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--navy-dark); }
+
+  .contact-section .section-title { color: var(--white); }
+  .contact-section .section-subtitle { color: rgba(255,255,255,0.55); }
+  .contact-section .gold-line { background: var(--gold); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+
+  .info-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .info-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+  .info-label {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .info-val { color: var(--white); font-size: 0.92rem; line-height: 1.5; }
+  .info-val a { color: var(--white); text-decoration: none; }
+  .info-val a:hover { color: var(--gold); }
+
+  /* Contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .field label {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 7px;
+    padding: 11px 14px;
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus { border-color: var(--gold); }
+  .field input::placeholder,
+  .field textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .field select option { background: var(--navy-dark); }
+  .field textarea { resize: vertical; min-height: 110px; }
+
+  .send-btn {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 7px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: all 0.2s;
+  }
+  .send-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080d30;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 48px;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy-dark);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    z-index: 3000;
+    transition: transform 0.3s;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── MODAL (image upload) ── */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 4000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 32px;
+    width: 420px;
+    max-width: 95vw;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy-dark);
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  .modal p { color: var(--gray); font-size: 0.85rem; margin-bottom: 22px; }
+
+  .drop-zone {
+    border: 2px dashed #c5cae9;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 20px;
+  }
+  .drop-zone:hover, .drop-zone.drag { border-color: var(--navy); background: #f0f2ff; }
+  .drop-zone .dz-icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .drop-zone p { font-size: 0.82rem; color: var(--gray); margin: 0; }
+  .drop-zone input[type=file] { display: none; }
+
+  .modal-btns { display: flex; gap: 12px; justify-content: flex-end; }
+  .modal-cancel { background: var(--light-gray); border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.85rem; }
+  .modal-save { background: var(--navy); color: white; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.85rem; }
+  .modal-save:hover { background: var(--gold); color: var(--navy-dark); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #c5cae9; border-radius: 4px; }
+
+  @media (max-width: 768px) {
+    .header-top { padding: 12px 20px; flex-wrap: wrap; gap: 12px; }
+    nav { padding: 0 20px; overflow-x: auto; }
+    section { padding: 48px 20px; }
+    .hero { padding: 60px 20px; }
+    .hero h2 { font-size: 1.9rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat-item { min-width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-top">
+    <a href="#" class="logo-area">
+      <img src="img/logo.jpg" alt="AG Logo" class="logo-img">
+      <div class="logo-text">
+        <h1>Ավտոպահեստամասեր</h1>
+        <span>Սևանում · Հայաստան</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Փնտրել պահեստամաս..." onkeydown="if(event.key==='Enter') doSearch()">
+        <button onclick="doSearch()">🔍</button>
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Զամբյուղ
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <nav style="display: flex; justify-content: center; ">
+    <a href="#" class="active">Գլխավոր</a>
+    <a href="#categories">Կատեգորիաներ</a>
+    <a href="#products">Ապրանքներ</a>
+    <a href="#contact">Կապ</a>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-content">
+    <h2>Բոլոր <span>Ավտոպահեստամասերը</span><br>Մեկ Տեղում</h2>
+    <p>Բարձրորակ ավտոպահեստամասեր Սևանի լճի ափին · Արագ առաքում · Երաշխիք</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Տեսնել ապրանքները</a>
+      <a href="#contact" class="btn-outline">Կապ հաստատել</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="num">2500+</div><div class="lbl">Ապրանք</div></div>
+  <div class="stat-item"><div class="num">10+</div><div class="lbl">Տարի փորձ</div></div>
+  <div class="stat-item"><div class="num">24/7</div><div class="lbl">Աջակցություն</div></div>
+  <div class="stat-item"><div class="num">100%</div><div class="lbl">Երաշխիք</div></div>
+</div>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="categories" id="categories">
+  <div class="section-title">Կատեգորիաներ</div>
+  <div class="gold-line"></div>
+  <div class="cat-grid">
+    <a href="#" class="cat-card"><div class="cat-icon">💡</div><div class="cat-name">Լամպեր</div></a>
+    <a href="#" class="cat-card"><div class="cat-icon">🚗</div><div class="cat-name">Անվադողեր & Անիվներ</div></a>
+    <a href="#" class="cat-card"><div class="cat-icon">⛽</div><div class="cat-name">Յուղեր</div></a>
+    <a href="#" class="cat-card"><div class="cat-icon">🔋</div><div class="cat-name">Մարտկոց</div></a>
+    <a href="#" class="cat-card"><div class="cat-icon">🧴</div><div class="cat-name">Հովացուցիչ հեղուկմեր</div></a>
+    <a href="#" class="cat-card"><div class="cat-icon">❄️</div><div class="cat-name">Մաքրող նյութեր</div></a>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section class="products-section" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-title">Ապրանքներ</div>
+      <div class="gold-line" style="margin-bottom:0"></div>
+      <!-- <div class="section-subtitle" style="margin-top:8px">Ֆոտո ավելացնելու համար սեղմեք «Ավելացնել նկար»</div> -->
+    </div>
+  </div>
+
+  <div class="prod-grid" id="prodGrid"></div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-section" id="contact">
+  <div class="section-title">Կապ Հաստատել</div>
+  <div class="gold-line"></div>
+  <div class="section-subtitle">Հասցե, հեռախոս, կամ ուղարկեք հաղորդագրություն</div>
+
+  <div class="contact-grid">
+    <!-- Info -->
+    <div class="contact-info">
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Հասցե</div>
+          <div class="info-val">Սևան, Գեղարքունիք<br>Հայաստան</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Հեռախոս</div>
+          <div class="info-val">
+            <a href="tel:+37494300240">+374 94 300 240</a><br>
+            <a href="tel:+37496300240">+374 96 300 240</a>
+          </div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⏰</div>
+        <div>
+          <div class="info-label">Աշխ. Ժամեր</div>
+          <div class="info-val">Երկ–Շբթ: 09:00 – 19:00<br>Կիր: 10:00 – 16:00</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">Էլ. Փոստ</div>
+          <div class="info-val"><a href="mailto:agavtopahestamas@email.ru">agavtopahestamas@email.ru</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form class="contact-form" onsubmit="sendMsg(event)">
+      <div class="form-row">
+        <div class="field">
+          <label>Անուն</label>
+          <input type="text" placeholder="Ձեր անունը" required>
+        </div>
+        <div class="field">
+          <label>Հեռախոս</label>
+          <input type="tel" placeholder="+374 __ ______">
+        </div>
+      </div>
+      <div class="field">
+        <label>Ավտոյի մակնիշ</label>
+        <input type="text" placeholder="Օր.՝ Toyota Camry 2018">
+      <div class="field">
+        <label>Ինչ եք փնտրում</label>
+        <select>
+          <option value="">Ընտրեք կատեգորիա...</option>
+          <option>Լամպեր</option>
+          <option>Անվադողեր & Անիվներ</option>
+          <option>Յուղեր</option>
+          <option>Հովացուցիչ հեղուկներ</option>
+          <option>Մաքրող նյութեր</option>
+          <option>Այլ</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Հաղորդագրություն</label>
+        <textarea placeholder="Ձեր հարցը կամ պատվերի մանրամասները..."></textarea>
+      </div>
+      <button type="submit" class="send-btn">📨 Ուղարկել</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2025 Ավտոպահեստամասեր Սևանում · Բոլոր իրավունքները պաշտպանված են</p>
+  <p style="margin-top:6px">Կայք՝ <a href="#">agavtopahestamas.am</a> · Հայաստան, Սևան</p>
+</footer>
+
+<!-- ══ CART SIDEBAR ══ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>🛒 Զամբյուղ</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="big">🛒</div>
+      <p>Զամբյուղը դատարկ է</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total">
+      <span>Ընդամենը</span>
+      <span id="cartTotal">0 ֏</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Պատվիրել →</button>
+  </div>
+</div>
+
+<!-- ══ IMAGE UPLOAD MODAL ══
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Ավելացնել Ապրանքի Նկար</h3>
+    <p id="modalProdName">Ընտրեք ֆոտո ֆայল</p>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()"
+         ondragover="dzDrag(event,true)" ondragleave="dzDrag(event,false)" ondrop="dzDrop(event)">
+      <div class="dz-icon">📷</div>
+      <p>Սեղմեք ֆայլ ընտրելու<br>կամ drag & drop արեք</p>
+      <input type="file" id="fileInput" accept="image/*" onchange="fileSelected(event)">
+    </div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Չեղարկել</button>
+      <button class="modal-save" id="saveImgBtn" onclick="saveImg()" disabled>Պահել</button>
+    </div>
+  </div>
+</div> -->
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+// Ապրանքի նկար ավելացնելու համար լրացրեք img դաշտը (օրինակ՝ 'img/product1.jpg')null Նոր 
+const products = [
+  { id:1, name:'Osram 64150',        cat:'Լամպեր',    sku:'F-001',    price:3500,  badge:'Նոր',    img: 'img/1.jpg' },
+  { id:2, name:'Osram 64193',        cat:'Լամպեր',    sku:'F-002',    price:3750,  badge:'null',    img: 'img/2.jpg' },
+  { id:3, name:'Osram 64176',        cat:'Լամպեր',    sku:'F-003',    price:3590,  badge:'null',    img: 'img/3.jpg' },
+  { id:4, name:'Osram 9005',        cat:'Լամպեր',    sku:'F-004',    price:4500,  badge:'Հայտնի',    img: 'img/4.jpg' },
+  { id:5, name:'Osram 66140',        cat:'Լամպեր',    sku:'F-005',    price:9000,  badge:'null',    img: 'img/5.jpg' },
+  { id:6, name:'Osram 42306VIC1',        cat:'Լամպեր',    sku:'F-006',    price:1500,  badge:'Նոր',    img: 'img/6.jpg' },
+  { id:7, name:'Osram 2825',        cat:'Լամպեր',    sku:'F-007',    price:6500,  badge:'null',    img: 'img/7.jpg' },
+  { id:8, name:'Osram 5007',        cat:'Լամպեր',    sku:'F-008',    price:3990,  badge:'null',    img: 'img/8.jpg' },
+  { id:9, name:'Osram 3757AK',        cat:'Լամպեր',    sku:'F-009',    price:7400,  badge:'null',    img: 'img/9.jpg' },
+  { id:10, name:'Osram 6418',        cat:'Լամպեր',    sku:'F-010',    price:2960,  badge:'null',    img: 'img/10.jpg' },
+
+  { id:11, name:'YOKAHAMA',        cat:'Անվադողեր & Անիվներ',    sku:'F-011',    price:20000,  badge:'null ',    img: 'img/11.jpg' },
+  { id:12, name:'KUMHO',        cat:'Անվադողեր & Անիվներ',    sku:'F-012',    price:15000,  badge:' null',    img: 'img/12.jpg' },
+  { id:13, name:'IKON T743179',        cat:'Անվադողեր & Անիվներ',    sku:'F-013',    price:13600,  badge:'null ',    img: 'img/13.jpg' },
+  { id:14, name:'KUMHO 2232223',        cat:'Անվադողեր & Անիվներ',    sku:'F-014',    price:22000,  badge:' null',    img: 'img/14.jpg' },
+  { id:15, name:'Formula 4405300',        cat:'Անվադողեր & Անիվներ',    sku:'F-015',    price:15000,  badge:'null ',    img: 'img/15.jpg' },
+  { id:16, name:'HANKOOK 1029271',        cat:'Անվադողեր & Անիվներ',    sku:'F-016',    price:17000,  badge:'Հայտնի',    img: 'img/16.jpg' },
+  { id:17, name:'LINGLONG 2210000719',        cat:'Անվադողեր & Անիվներ',    sku:'F-017',    price:55000,  badge:'null ',    img: 'img/17.jpg' },
+  { id:18, name:'Ikon T743180',        cat:'Անվադողեր & Անիվներ',    sku:'F-018',    price:36000,  badge:'null ',    img: 'img/18.jpg' },
+  { id:19, name:'KAMA 1110002',        cat:'Անվադողեր & Անիվներ',    sku:'F-019',    price:56000,  badge:'Հայտնի ',    img: 'img/19.jpg' },
+  { id:20, name:'Yokohama R2432',        cat:'Անվադողեր & Անիվներ',    sku:'F-020',    price:33000,  badge:'null ',    img: 'img/20.jpg' },
+
+  { id:21, name:'Hyundai-KIA 0510000441',        cat:'Յուղեր',    sku:'F-021',    price:12000,  badge:'Հայտնի',    img: 'img/21.jpg' },
+  { id:22, name:'LUKOIL 2255948',        cat:'Յուղեր',    sku:'F-022',    price:9000,  badge:'null',    img: 'img/22.jpg' },
+  { id:23, name:'GENERAL MOTORS 93165557',        cat:'Յուղեր',    sku:'F-023',    price:8500,  badge:'null',    img: 'img/23.jpg' },
+  { id:24, name:'LUKOIL 3149902',        cat:'Յուղեր',    sku:'F-024',    price:10500,  badge:'null',    img: 'img/24.jpg' },
+  { id:25, name:'TOYOTA 0888013705',        cat:'Յուղեր',    sku:'F-025',    price:13200,  badge:'Նոր ',    img: 'img/25.jpg' },
+  { id:26, name:'LUKOIL 3149878',        cat:'Յուղեր',    sku:'F-026',    price:9650,  badge:'null',    img: 'img/26.jpg' },
+  { id:27, name:'Hyundai-KIA 0520000620',        cat:'Յուղեր',    sku:'F-027',    price:15300,  badge:'null',    img: 'img/27.jpg' },
+  { id:28, name:'LUKOIL 19193',        cat:'Յուղեր',    sku:'F-028',    price:16000,  badge:'Հայտնի',    img: 'img/28.jpg' },
+  { id:29, name:'LUKOIL 19191',        cat:'Յուղեր',    sku:'F-029',    price:12000,  badge:'null',    img: 'img/29.jpg' },
+  { id:30, name:'NISSAN KE90090042',        cat:'Յուղեր',    sku:'F-030',    price:9000,  badge:'null',    img: 'img/30.jpg' },
+
+  { id:31, name:'Felix 430206033',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-031',    price:9300,  badge:'null',    img: 'img/31.jpg' },
+  { id:32, name:'SINTEC 614503',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-032',    price:3960,  badge:'null',    img: 'img/32.jpg' },
+  { id:33, name:'Febi 01089',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-033',    price:7420,  badge:'null',    img: 'img/33.jpg' },
+  { id:34, name:'SINTEC 990550',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-034',    price:5980,  badge:'Հայտնի',    img: 'img/34.jpg' },
+  { id:35, name:'AGA AGA002Z',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-035',    price:3000,  badge:'null',    img: 'img/35.jpg' },
+  { id:36, name:'nord NR20249',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-036',    price:8500,  badge:'Նոր ',    img: 'img/36.jpg' },
+  { id:37, name:'Hepu P999',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-037',    price:6700,  badge:'null',    img: 'img/37.jpg' },
+  { id:38, name:'Starex 700619',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-038',    price:5200,  badge:'Հայտնի',    img: 'img/38.jpg' },
+  { id:39, name:'AGA AGA049Z',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-039',    price:3900,  badge:'null',    img: 'img/39.jpg' },
+  { id:40, name:'TOYACHI 43105',        cat:'Հովացուցիչ հեղուկներ',    sku:'F-040',    price:7400,  badge:'null',    img: 'img/40.jpg' },
+
+  { id:41, name:'GraSS 116100',        cat:'Մաքրող նյութեր',    sku:'F-041',    price:5500,  badge:'Հայտնի',    img: 'img/41.jpg' },
+  { id:42, name:'GraSS 113120',        cat:'Մաքրող նյութեր',    sku:'F-042',    price:3600,  badge:'Նոր ',    img: 'img/42.jpg' },
+  { id:43, name:'GraSS 800001',        cat:'Մաքրող նյութեր',    sku:'F-043',    price:4600,  badge:'null',    img: 'img/43.jpg' },
+  { id:44, name:'AXIOM A9601',        cat:'Մաքրող նյութեր',    sku:'F-044',    price:3200,  badge:'null',    img: 'img/44.jpg' },
+  { id:45, name:'GraSS 110384',        cat:'Մաքրող նյութեր',    sku:'F-045',    price:6300,  badge:'null',    img: 'img/45.jpg' },
+  { id:46, name:'LAVR LN2001',        cat:'Մաքրող նյութեր',    sku:'F-046',    price:5000,  badge:'Հայտնի',    img: 'img/46.jpg' },
+  { id:47, name:'GraSS 110392',        cat:'Մաքրող նյութեր',    sku:'F-047',    price:2500,  badge:'null',    img: 'img/47.jpg' },
+  { id:48, name:'GraSS 110292',        cat:'Մաքրող նյութեր',    sku:'F-048',    price:3000,  badge:'Նոր ',    img: 'img/48.jpg' },
+  { id:49, name:'AGAT Avto AG0104',        cat:'Մաքրող նյութեր',    sku:'F-049',    price:4500,  badge:'null',    img: 'img/49.jpg' },
+  { id:50, name:'Detail DT0132',        cat:'Մաքրող նյութեր',    sku:'F-050',    price:3200,  badge:'null',    img: 'img/50.jpg' }
+];
+
+let cart = [];
+
+// ── RENDER PRODUCTS ──
+function renderProducts() {
+  const grid = document.getElementById('prodGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="prod-card" id="pcard-${p.id}">
+      <div class="prod-img-wrap" id="imgwrap-${p.id}">
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.name}">`
+          : `<div class="img-placeholder">
+               <span class="upload-icon">📷</span>
+               <p>Ֆոտո դեռ չկա</p>
+             </div>`}
+        ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="prod-info">
+        <div class="prod-category">${p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-sku">Կոդ: ${p.sku}</div>
+        <div class="prod-bottom">
+          <div class="prod-price">${p.price.toLocaleString('hy-AM')} ֏</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">+ Զամբյուղ</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── CART ──
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  renderCart();
+}
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...p, qty: 1 }); }
+  updateCartCount();
+  showToast(`«${p.name}» ավելացվեց զամբյուղ ✓`);
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function renderCart() {
+  const el = document.getElementById('cartItems');
+  const foot = document.getElementById('cartFoot');
+  if (!cart.length) {
+    el.innerHTML = `<div class="cart-empty"><div class="big">🛒</div><p>Զամբյուղը դատարկ է</p></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="ci-img">
+        ${item.img ? `<img src="${item.img}">` : '🔧'}
+      </div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">${(item.price * item.qty).toLocaleString('hy-AM')} ֏</div>
+        <div class="ci-qty">
+          <button onclick="changeQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" onclick="removeItem(${item.id})">🗑</button>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = total.toLocaleString('hy-AM') + ' ֏';
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function checkout() {
+  showToast('Շնորհակալություն՝ կկապվենք ձեզ հետ! 📞');
+  cart = [];
+  updateCartCount();
+  renderCart();
+  closeCart();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── CONTACT ──
+function sendMsg(e) {
+  e.preventDefault();
+  showToast('Հաղորդագրությունը ուղարկվեց ✓ Կկապվենք ձեզ հետ');
+  e.target.reset();
+}
+
+// ── SEARCH ──
+function doSearch() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const grid = document.getElementById('prodGrid');
+  const filtered = query
+    ? products.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.cat.toLowerCase().includes(query) ||
+        p.sku.toLowerCase().includes(query)
+      )
+    : products;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--gray);">
+      <div style="font-size:3rem;margin-bottom:12px">🔍</div>
+      <p style="font-size:1rem">«${query}» արդյունք չի գտնվել</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="prod-card" id="pcard-${p.id}">
+      <div class="prod-img-wrap" id="imgwrap-${p.id}">
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.name}">`
+          : `<div class="img-placeholder">
+               <span class="upload-icon">📷</span>
+               <p>Ֆոտո դեռ չկա</p>
+             </div>`}
+        ${p.badge && p.badge.trim() !== 'null' ? `<span class="prod-badge">${p.badge.trim()}</span>` : ''}
+      </div>
+      <div class="prod-info">
+        <div class="prod-category">${p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-sku">Կոդ: ${p.sku}</div>
+        <div class="prod-bottom">
+          <div class="prod-price">${p.price.toLocaleString('hy-AM')} ֏</div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">+ Զամբյուղ</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Scroll to products section
+  if (query) document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── INIT ──
+renderProducts();
+</script>
+</body>
+</html>
